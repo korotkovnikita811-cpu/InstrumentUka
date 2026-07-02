@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#181818" />
+    <title>Аренда строительных инструментов</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Склад аренды</p>
+          <h1>Строительные инструменты</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-muted" id="notificationButton" type="button">Уведомления</button>
+          <button class="btn btn-accent" id="addToolButton" type="button">Добавить</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Статистика склада">
+        <div class="stat">
+          <span>Свободно</span>
+          <strong id="availableCount">0</strong>
+        </div>
+        <div class="stat">
+          <span>В аренде</span>
+          <strong id="rentedCount">0</strong>
+        </div>
+        <div class="stat">
+          <span>Возврат сегодня</span>
+          <strong id="dueTodayCount">0</strong>
+        </div>
+        <div class="stat">
+          <span>Позиций</span>
+          <strong id="toolsCount">0</strong>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Разделы приложения">
+        <button class="tab is-active" type="button" data-tab="free">Свободные <span id="freeBadge">0</span></button>
+        <button class="tab" type="button" data-tab="rented">В аренде <span id="rentedBadge">0</span></button>
+        <button class="tab" type="button" data-tab="catalog">Каталог <span id="catalogBadge">0</span></button>
+      </nav>
+
+      <section class="toolbar" aria-label="Поиск">
+        <label class="search">
+          <span id="searchLabel">Поиск по названию</span>
+          <input id="searchInput" type="search" placeholder="Например: болгарка" autocomplete="off" />
+        </label>
+      </section>
+
+      <p class="notice" id="message" role="status" aria-live="polite"></p>
+
+      <section class="cards" id="cards" aria-label="Список инструментов"></section>
+      <p class="empty-state" id="emptyState">Ничего не найдено.</p>
+    </main>
+
+    <dialog class="app-dialog" id="rentDialog">
+      <form class="dialog-form" id="rentForm">
+        <div class="dialog-head">
+          <div>
+            <p class="dialog-kicker">Выдача инструмента</p>
+            <h2 id="rentDialogTitle">Выдать инструмент</h2>
+          </div>
+          <button class="icon-btn" id="closeRentDialogButton" type="button" aria-label="Закрыть">×</button>
+        </div>
+
+        <label>
+          <span>Имя клиента</span>
+          <input id="renterNameInput" type="text" required maxlength="80" autocomplete="name" />
+        </label>
+
+        <label>
+          <span>Номер телефона</span>
+          <input id="renterPhoneInput" type="tel" required maxlength="30" autocomplete="tel" placeholder="+7 777 000 00 00" />
+        </label>
+
+        <label>
+          <span>Фото удостоверения</span>
+          <input id="renterPhotoInput" type="file" accept="image/*" capture="environment" required />
+        </label>
+
+        <label>
+          <span>На сколько суток</span>
+          <input id="rentalDaysInput" type="number" min="1" max="365" step="1" value="1" required />
+        </label>
+
+        <p class="form-error" id="rentFormError" aria-live="polite"></p>
+
+        <div class="dialog-actions">
+          <button class="btn btn-muted" id="cancelRentButton" type="button">Отмена</button>
+          <button class="btn btn-accent" type="submit">Выдать</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="toolDialog">
+      <form class="dialog-form" id="toolForm">
+        <div class="dialog-head">
+          <div>
+            <p class="dialog-kicker">Каталог</p>
+            <h2 id="toolDialogTitle">Добавить позицию</h2>
+          </div>
+          <button class="icon-btn" id="closeToolDialogButton" type="button" aria-label="Закрыть">×</button>
+        </div>
+
+        <label>
+          <span>Название</span>
+          <input id="toolNameInput" type="text" required maxlength="80" />
+        </label>
+
+        <label>
+          <span>Цена аренды</span>
+          <input id="toolPriceInput" type="text" required maxlength="40" placeholder="5000 тг" />
+        </label>
+
+        <label>
+          <span>Всего на складе</span>
+          <input id="toolTotalInput" type="number" min="0" step="1" required />
+        </label>
+
+        <label>
+          <span>Пароль</span>
+          <input id="toolPasswordInput" type="password" inputmode="numeric" autocomplete="off" required placeholder="1992" />
+        </label>
+
+        <p class="form-error" id="toolFormError" aria-live="polite"></p>
+
+        <div class="dialog-actions">
+          <button class="btn btn-muted" id="cancelToolButton" type="button">Отмена</button>
+          <button class="btn btn-accent" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
